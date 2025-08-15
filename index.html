@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Naija Voice Translator — Hausa • Yoruba • Igbo</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <div class="header">
+            <div class="brand">
+                <div class="logo">NG</div>
+                <div>
+                    <div>Naija Voice Translator</div>
+                    <div class="sub">Hausa • Yoruba • Igbo <span class="badge">Web</span></div>
+                </div>
+            </div>
+            <div class="controls">
+                <select id="sourceLang">
+                    <option value="ha-NG">Hausa</option>
+                    <option value="yo-NG">Yoruba</option>
+                    <option value="ig-NG">Igbo</option>
+                </select>
+                <button class="swap" id="swap" title="Swap languages">⇄</button>
+                <select id="targetLang">
+                    <option value="yo-NG">Yoruba</option>
+                    <option value="ha-NG">Hausa</option>
+                    <option value="ig-NG">Igbo</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="panel">
+                <h3>Speak <span class="muted">(press mic to start)</span></h3>
+                <div class="mic-wrap">
+                    <button class="mic" id="mic" aria-label="Start recording">🎤</button>
+                    <div class="timer" id="timer">00:00</div>
+                    <div class="muted" id="hint">Ready</div>
+                </div>
+                <div class="wave">
+                    <canvas id="wave"></canvas>
+                </div>
+                <div class="box" id="spoken">You said: —</div>
+                <div class="actions">
+                    <button class="btn" id="copySpoken">Copy original</button>
+                    <button class="btn" id="clear">Clear</button>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Translation <span class="muted" id="txStatus"></span></h3>
+                <div class="box" id="translated">Translation: —</div>
+                <audio id="audio" controls preload="none"></audio>
+                <div class="actions">
+                    <button class="btn primary" id="speak">🔊 Speak translation</button>
+                    <button class="btn" id="copyTranslated">Copy translation</button>
+                    <button class="btn" id="downloadAudio">Download MP3</button>
+                </div>
+                <div class="muted">Tip: If speech output is blocked, press play on the audio control.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">Toast</div>
+
+    <script src="/appp.js"></script>
+</body>
+</html>
